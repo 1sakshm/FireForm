@@ -24,3 +24,6 @@ pandas
 geopy
 alembic
 reportlab
+slowapi
+websockets
+faster-whisper
