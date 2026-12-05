@@ -27,6 +27,3 @@ reportlab
 slowapi
 websockets
 faster-whisper
-
-opentelemetry-api<1.46.0
-
