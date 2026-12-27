@@ -18,6 +18,7 @@ from app.core.config import (
     WHISPER_WS_URL,
 )
 from app.db.database import engine
+from app.db.repositories import create_input
 from app.models import Input
 from app.services import llm, whisper_local
 from app.services.whisper import call_whisper_asr, check_whisper_available
@@ -306,10 +307,7 @@ async def _finish(websocket: WebSocket, final_transcript: str, final_translation
                     character_count=len(final_transcript),
                     word_count=len(final_transcript.split()),
                 )
-                session.add(input_record)
-                session.commit()
-                session.refresh(input_record)
-                input_id = str(input_record.input_id)
+                input_id = str(create_input(session, input_record).input_id)
         except Exception as exc:
             logger.exception("Failed to persist final streaming input record: %s", exc)
 
