@@ -115,6 +115,28 @@ class TestTemplateExport:
             assert pdf_bytes == MINIMAL_PDF
             assert entry["pdf_sha256"] == hashlib.sha256(MINIMAL_PDF).hexdigest()
 
+    def test_export_all_with_dict_groups_schema(self, client, db, patched_paths):
+        pdf_path = _make_pdf_in_dir(patched_paths, "grouped.pdf")
+        tpl = Template(
+            name="Grouped Form",
+            description="Form with dict groups from create_template",
+            fields={
+                "schema": {"type": "object", "properties": {"GroupName": {"type": "array"}}},
+                "tables": [],
+                "groups": {"GroupName": ["Field 1", "Field 2"]},
+            },
+            pdf_path=str(pdf_path.relative_to(patched_paths)),
+        )
+        db.add(tpl)
+        db.commit()
+
+        res = client.post(f"{API_PREFIX}/templates/export", json={})
+        assert res.status_code == 200
+        assert res.headers["content-type"] == "application/zip"
+        with zipfile.ZipFile(io.BytesIO(res.content), "r") as zf:
+            manifest = json.loads(zf.read(MANIFEST_NAME))
+            assert manifest["templates"][0]["fields"]["groups"] == {"GroupName": ["Field 1", "Field 2"]}
+
     def test_export_multiple_and_all_templates(self, client, db, patched_paths):
         p1 = _make_pdf_in_dir(patched_paths, "a.pdf", MINIMAL_PDF)
         p2 = _make_pdf_in_dir(patched_paths, "b.pdf", ALT_PDF)

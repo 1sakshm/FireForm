@@ -84,8 +84,8 @@ class BundleTemplateEntry(BaseModel):
                 raise ValueError("'fields.schema.properties' must be a JSON object.")
             if "tables" in value and not isinstance(value["tables"], list):
                 raise ValueError("'fields.tables' must be a list.")
-            if "groups" in value and not isinstance(value["groups"], list):
-                raise ValueError("'fields.groups' must be a list.")
+            if "groups" in value and not isinstance(value["groups"], (dict, list)):
+                raise ValueError("'fields.groups' must be a JSON object or list.")
         else:
             for k, v in value.items():
                 if not isinstance(k, str) or not isinstance(v, str):
