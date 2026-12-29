@@ -6,7 +6,7 @@
 > *Presents FireForm's offline-first LLM extraction architecture evaluating 5 pipeline designs across Incident Command System (ICS) forms, achieving 99.5% factual data fidelity and 15.4s per-form latency on local hardware with zero cloud dependencies or PII exposure.*
 
 [![Research Paper](https://img.shields.io/badge/Research_Paper-Read_PDF-red.svg)](docs/papers/Benchmarking_Local_LLM_Extraction_Pipelines_for_Automated_Emergency_Form_Filling.pdf)
-[![Digital Public Goods](https://img.shields.io/badge/Digital_Public_Good-United_Nations-blue.svg)](https://fireform-core.github.io/FireForm/dpg.html)
+[![Digital Public Goods](https://img.shields.io/badge/Digital_Public_Good-United_Nations-blue.svg)](https://thefireform.org/dpg.html)
 
 **FireForm is a recognized Digital Public Good (DPG) from the United Nations** and the 1st Place Winner of the Reboot the Earth hackathon, hosted by the UN and UC Santa Cruz (UCSC).
 
@@ -99,7 +99,7 @@ You can also use the "Cite this repository" button in the GitHub repository side
 
 ## 📝 Ownership & Accountability
 
-FireForm is an **Open Software** Digital Public Good. Ownership and accountability for the software code and its assets are clearly defined and lie with the core creators. This ownership is officially documented in our public [LICENSE](LICENSE) file, on our [public website](https://fireform-core.github.io/FireForm/dpg.html), and listed below.
+FireForm is an **Open Software** Digital Public Good. Ownership and accountability for the software code and its assets are clearly defined and lie with the core creators. This ownership is officially documented in our public [LICENSE](LICENSE) file, on our [public website](https://thefireform.org/dpg.html), and listed below.
 
 __Contributors (Accountable Entity):__ 
 - Juan Álvarez Sánchez (@juanalvv)
@@ -132,7 +132,7 @@ FireForm is built on a **local-first architecture**: all processing (including A
 - **No external transmission.** Data does not leave the machine by default. Audio transcription (Whisper) and LLM inference (Ollama) are both local services.
 - **Operator responsibility.** Because PII is stored locally, the security of that data depends entirely on the operator's host system, filesystem permissions, backup practices, and access controls.
 
-For complete details on data handling and compliance guidance, please review our public [Privacy Policy](https://fireform-core.github.io/FireForm/privacy.html).
+For complete details on data handling and compliance guidance, please review our public [Privacy Policy](https://thefireform.org/privacy.html).
 
 ## 🗑️ Data Deletion & Retention
 
