@@ -615,7 +615,8 @@ def test_analytics_forget_deleted_submissions(client, db, data_dir):
     client.post(f"{OWN}/purge?all=true")
 
     assert client.get(f"{OWN}/analytics").json() == {
-        "total_submissions": 0, "by_template": [], "by_date": [], "common_terms": [],
+        "total_submissions": 0, "active_days": 0, "average_per_active_day": 0, "busiest_day": None,
+        "by_template": [], "by_date": [], "common_terms": [],
     }
 
 
