@@ -93,7 +93,10 @@ The workflow builds a PyInstaller binary on each platform runner:
 |:---|:---|:---|
 | macOS (arm64) | `macos-latest` | `api-backend-macos` |
 | Linux (x86_64) | `ubuntu-latest` | `api-backend-linux` |
+| Linux (arm64) | `ubuntu-24.04-arm` | `api-backend-linux-arm64` |
 | Windows (x86_64) | `windows-latest` | `api-backend-windows` |
+
+On Linux, the workflow also starts each binary and waits for `/api/v1/health` before uploading it.
 
 Binaries are attached to the GitHub Release matching the tag.
 
