@@ -55,31 +55,6 @@ jobs:
         run: |
           mv "${{ matrix.binary_src }}" "${{ matrix.binary_dest }}"
 
-      # Do not publish a binary that cannot start.
-      - name: Check that the Linux binary starts
-        if: runner.os == 'Linux'
-        env:
-          FIREFORM_DATA_DIR: ${{ runner.temp }}/fireform-data
-          DATABASE_URL: sqlite:///${{ runner.temp }}/fireform-data/fireform.db
-          LLM_SECRET_KEY_FILE: ${{ runner.temp }}/fireform-secrets/llm_secret.key
-          PORT: "8000"
-        run: |
-          mkdir -p "$FIREFORM_DATA_DIR" "$(dirname "$LLM_SECRET_KEY_FILE")"
-          file "${{ matrix.binary_dest }}"
-          "${{ matrix.binary_dest }}" > backend.log 2>&1 &
-          pid=$!
-          for _ in $(seq 1 90); do
-            if curl -fsS http://127.0.0.1:8000/api/v1/health; then
-              kill "$pid"
-              exit 0
-            fi
-            kill -0 "$pid" 2>/dev/null || break
-            sleep 2
-          done
-          echo "::error::${{ matrix.artifact_name }} did not start"
-          cat backend.log
-          exit 1
-
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

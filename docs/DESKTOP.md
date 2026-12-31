@@ -96,8 +96,6 @@ The workflow builds a PyInstaller binary on each platform runner:
 | Linux (arm64) | `ubuntu-24.04-arm` | `api-backend-linux-arm64` |
 | Windows (x86_64) | `windows-latest` | `api-backend-windows` |
 
-On Linux, the workflow also starts each binary and waits for `/api/v1/health` before uploading it.
-
 Binaries are attached to the GitHub Release matching the tag.
 
 ### Stage 2 — Electron installer (`fireform-frontend` repo)
